@@ -1,329 +1,107 @@
-import type { ComponentType, ReactNode } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  ArrowRight,
-  Check,
-  ChevronRight,
-  DollarSign,
-  LayoutGrid,
-  Phone,
-  Shield,
-  Users,
-} from "lucide-react"
 
-interface FeatureItem {
-  title: string
-  description: string
-  icon: ComponentType<any>
-}
+import heroLaptop from "@/assets/hero-laptop.png";
+import { Nav } from "@/components/Nav";
 
-interface FeatureSection {
-  id: string
-  title: string
-  items: FeatureItem[]
-}
-
-interface Step {
-  title: string
-  description: string
-}
-
-interface HowItWorksSection {
-  id: string
-  title: string
-  steps: Step[]
-}
-
-const featureSection: FeatureSection = {
-  id: "features",
-  title: "Everything you need to split bills",
-  items: [
-    {
-      title: "Split any expense",
-      description: "Divide bills equally, by percentage, or by custom amounts with a few taps.",
-      icon: DollarSign,
-    },
-    {
-      title: "Track group balances",
-      description: "See who owes whom at a glance across all your shared expenses.",
-      icon: LayoutGrid,
-    },
-    {
-      title: "Settle up instantly",
-      description: "Send and receive payments directly through the app with integrated wallets.",
-      icon: Shield,
-    },
-    {
-      title: "Invite friends",
-      description: "Add members by email or phone and keep everyone in sync on shared costs.",
-      icon: Users,
-    },
-  ],
-}
-
-const howItWorksSection: HowItWorksSection = {
-  id: "how-it-works",
-  title: "How PaySplit works",
-  steps: [
-    {
-      title: "Create a group",
-      description: "Start a group for your trip, apartment, or team.",
-    },
-    {
-      title: "Add expenses",
-      description: "Log bills as they happen and assign who paid.",
-    },
-    {
-      title: "Settle balances",
-      description: "PaySplit calculates who owes what and lets you settle up.",
-    },
-  ],
-}
-
-interface NavLinkProps {
-  href: string
-  children: ReactNode
-}
-
-function NavLink({ href, children }: NavLinkProps) {
+function AppleIcon() {
   return (
-    <a href={href} className="text-sm text-slate-600 hover:text-emerald-600 transition-colors">
-      {children}
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.37 12.63c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.29-3.55ZM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.5 2.56-1.23Z" />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.8 0-1L4.9 2.2c-.4-.2-.9.1-.9.6Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="m4.5 2.5 10 9.5M4.5 21.5l10-9.5" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function StoreButton({
+  icon,
+  small,
+  big,
+  href,
+}: {
+  icon: React.ReactNode;
+  small: string;
+  big: string;
+  href: string;
+}) {
+  return (
+    <a
+      href={href}
+      className="flex h-[58px] items-center gap-3 rounded-2xl bg-white/[0.07] px-6 text-white transition-colors hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ea6f7]"
+    >
+      {icon}
+      <span className="flex flex-col leading-tight">
+        <span className="text-[11px] text-white/80">{small}</span>
+        <span className="text-lg font-medium">{big}</span>
+      </span>
     </a>
-  )
+  );
 }
 
-export function LandingPage() {
+export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-xs">
-                PS
-              </div>
-              <span className="text-xl font-bold tracking-tight">PaySplit</span>
-            </div>
-            <div className="hidden md:flex items-center gap-6">
-              <NavLink href="#features">Features</NavLink>
-              <NavLink href="#how-it-works">How it works</NavLink>
-              <NavLink href="#pricing">Pricing</NavLink>
-              <Button variant="outline">
-                <a href="/app">Log in</a>
-              </Button>
-              <Button>
-                <a href="/register">Get started</a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </nav>
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#010101] font-arimo text-white">
+      {/* background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(70% 55% at 0% 100%, rgba(18,70,110,0.55) 0%, rgba(9,28,41,0.35) 45%, transparent 75%)",
+        }}
+      />
 
-      <section className="relative px-4 py-20 sm:py-28 lg:py-36 overflow-hidden">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-            <Badge variant="outline" className="h-6 w-6">Beta</Badge>
-            <span>Now open for early access</span>
-          </div>
-          <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-            Split bills.{" "}
-            <span className="text-emerald-600">Keep friendships.</span>
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">
-            PaySplit makes it effortless to divide expenses, track group balances,
-            and settle up with friends, roommates, and teammates.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg">
-              <a href="/register">
-                Get started <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
-            <Button variant="outline" size="lg">
-              <a href="#features">See how it works</a>
-            </Button>
-          </div>
-          <div className="mt-12 flex items-center justify-center gap-6 text-sm text-slate-500">
-            <div className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" />
-              <span>No credit card required</span>
-            </div>
-            <span className="h-px w-px bg-slate-300" />
-            <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-emerald-500" />
-              <span>Bank-level security</span>
-            </div>
-            <span className="h-px w-px bg-slate-300" />
-            <div className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-emerald-500" />
-              <span>Settle in NGN</span>
+      {/* floor the laptop sits on */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden h-[113px] lg:block"
+        style={{
+          clipPath: "polygon(6% 100%, 100% 0, 100% 100%)",
+          background: "linear-gradient(90deg, #0a0a0a 0%, #262626 55%, #4a4a4a 100%)",
+        }}
+      />
+
+      <Nav />
+
+      {/* hero */}
+      <main className="relative z-10 mx-auto max-w-[1440px] px-5 pb-0 sm:px-8 lg:px-[52px]">
+        <section className="relative flex flex-col justify-start pt-12 lg:min-h-[max(calc(100vh-102px),calc(min(70vw,1010px)*0.607+3rem))] lg:pt-[clamp(40px,18vh,168px)]">
+          <div className="relative z-10 max-w-[560px]">
+            <h1 className="text-[44px] font-normal leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[72px] lg:leading-[0.84]">
+              We automate salary partitions that ignite financial clarity.
+            </h1>
+
+            <div className="mt-8 flex flex-wrap gap-2 lg:mt-7">
+              <StoreButton
+                href="#"
+                icon={<AppleIcon />}
+                small="Download on the"
+                big="App Store"
+              />
+              <StoreButton
+                href="#"
+                icon={<PlayIcon />}
+                small="Download on the"
+                big="Google play"
+              />
             </div>
           </div>
-        </div>
-      </section>
 
-      <section id="features" className="px-4 py-20 sm:py-28">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              {featureSection.title}
-            </h2>
-            <p className="mt-4 text-slate-600">
-              Built for groups, trips, roommates, and teams who share expenses.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featureSection.items.map((item) => (
-              <Card key={item.title} className="hover:border-emerald-200 transition-colors">
-                <CardHeader>
-                  <div className="rounded-lg bg-emerald-50 p-3 text-emerald-600">
-                    <item.icon className="h-6 w-6" />
-                  </div>
-                  <CardTitle className="text-base">{item.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="how-it-works" className="px-4 py-20 sm:py-28 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              {howItWorksSection.title}
-            </h2>
-            <p className="mt-4 text-slate-600">From a shared dinner to a month of rent.</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {howItWorksSection.steps.map((step, index) => (
-              <Card key={step.title}>
-                <CardHeader>
-                  <div className="flex items-center gap-2">
-                    <span className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold">
-                      {index + 1}
-                    </span>
-                    <CardTitle className="text-base">{step.title}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {step.description}
-                  </p>
-                </CardContent>
-                <CardFooter className="pt-0 border-t-0">
-                  <ChevronRight className="h-4 w-4 text-slate-400" />
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="pricing" className="px-4 py-20 sm:py-28">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Simple, transparent pricing
-            </h2>
-            <p className="mt-4 text-slate-600">Free for personal groups. Premium for teams.</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <Card>
-              <CardHeader>
-                <CardTitle>Free</CardTitle>
-                <CardDescription>For friends and roommates</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="text-4xl font-bold">
-                  NGN<span className="text-lg font-normal text-slate-500">0</span>/mo
-                </div>
-                <ul className="mt-6 space-y-3 text-sm text-slate-600">
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Unlimited groups
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Equal & custom splits
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Balance tracking
-                  </li>
-                </ul>
-              </CardContent>
-              <CardFooter>
-                <Button className="w-full">
-                  <a href="/register">Get started</a>
-                </Button>
-              </CardFooter>
-            </Card>
-            <Card className="ring-1 ring-emerald-500">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>Pro</CardTitle>
-                  <Badge>Most popular</Badge>
-                </div>
-                <CardDescription>For teams and power users</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="text-4xl font-bold">
-                  NGN<span className="text-lg font-normal text-slate-500">2,500</span>/mo
-                </div>
-                <ul className="mt-6 space-y-3 text-sm text-slate-600">
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Everything in Free
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Receipt scanning
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Recurring expenses
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-emerald-500" /> Priority support
-                  </li>
-                </ul>
-              </CardContent>
-              <CardFooter>
-                <Button className="w-full">
-                  <a href="/register">Get started</a>
-                </Button>
-              </CardFooter>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-slate-200 bg-slate-900 text-slate-400 px-4 py-12">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded bg-emerald-600 flex items-center justify-center text-white font-bold text-[10px]">
-              PS
-            </div>
-            <span className="text-lg font-bold text-white tracking-tight">PaySplit</span>
-          </div>
-          <div className="flex gap-6 text-sm">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
-          </div>
-          <p className="text-xs">© 2026 PaySplit. All rights reserved.</p>
-        </div>
-      </footer>
+          {/* laptop mockup */}
+          <img
+            src={heroLaptop}
+            alt="PaySplit dashboard showing the unallocated balance, split allocation and salary partition"
+            className="mt-10 w-full select-none lg:pointer-events-none lg:absolute lg:bottom-4 lg:right-[7.9%] lg:mt-0 lg:h-auto lg:w-[min(70vw,1010px)]"
+            draggable={false}
+          />
+        </section>
+      </main>
     </div>
-  )
+  );
 }
