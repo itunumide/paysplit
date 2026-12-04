@@ -1,9 +1,10 @@
-
+import { BrowserRouter, RouterProvider } from "react-router-dom"
+import { router } from "@/routes/index"
 
 export default function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50">
-      <h1 className="text-3xl font-bold text-emerald-600">PaySplit</h1>
-    </div>
-  );
+    <BrowserRouter>
+      <RouterProvider router={router} />
+    </BrowserRouter>
+  )
 }
