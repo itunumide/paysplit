@@ -1,98 +1,60 @@
-import { useState } from "react";
-import type { Profile } from "@/api/endpoints/dashboard";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { FormField } from "@/components/shared/FormField";
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/errors'
+import { useUpdatePersonal } from '../hooks'
+import { DIAL_CODES, joinPhone, personalSchema, splitPhone, type PersonalValues } from '../schemas'
+import type { Profile } from '../types'
+import { Field, inputCls, SaveBar, Section } from './ui'
 
-interface PersonalDetailsFormProps {
-  profile: Profile;
-}
+const toValues = (p: Profile): PersonalValues => ({ firstName: p.firstName, lastName: p.lastName, ...splitPhone(p.phoneNumber) })
 
-export function PersonalDetailsForm({ profile }: PersonalDetailsFormProps) {
-  const [formData, setFormData] = useState({
-    firstName: profile.firstName || "",
-    lastName: profile.lastName || "",
-    email: profile.email || "",
-    phone: profile.phone || "",
-    dateOfBirth: profile.dateOfBirth || "",
-    address: profile.address || "",
-  });
+export function PersonalDetailsForm({ profile }: { profile: Profile }) {
+  const [serverError, setServerError] = useState('')
+  const update = useUpdatePersonal()
+  const locked = profile.kycApproved // names can't change after KYC approval
+  const { register, handleSubmit, reset, formState: { errors, isDirty } } = useForm<PersonalValues>({
+    resolver: zodResolver(personalSchema), defaultValues: toValues(profile),
+  })
+  useEffect(() => reset(toValues(profile)), [profile, reset])
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: Implement save logic
-    console.log("Save personal details:", formData);
-  };
+  const onSubmit = handleSubmit(async (v) => {
+    setServerError('')
+    try {
+      await update.mutateAsync({
+        ...(locked ? {} : { firstName: v.firstName.trim(), lastName: v.lastName.trim() }),
+        phoneNumber: joinPhone(v.dialCode, v.phone),
+      })
+      toast.success('Personal details updated')
+    } catch (e) { setServerError(getErrorMessage(e)) }
+  })
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-slate-900">Personal Details</h3>
-        <Button type="submit" className="gap-2">
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-          Save Changes
-        </Button>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField name="firstName" label="First Name">
-          <Input
-            name="firstName"
-            value={formData.firstName}
-            onChange={handleChange}
-            placeholder="Enter first name"
-          />
-        </FormField>
-        <FormField name="lastName" label="Last Name">
-          <Input
-            name="lastName"
-            value={formData.lastName}
-            onChange={handleChange}
-            placeholder="Enter last name"
-          />
-        </FormField>
-        <FormField name="email" label="Email Address">
-          <Input
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="Enter email"
-          />
-        </FormField>
-        <FormField name="phone" label="Phone Number">
-          <Input
-            name="phone"
-            type="tel"
-            value={formData.phone}
-            onChange={handleChange}
-            placeholder="Enter phone number"
-          />
-        </FormField>
-        <FormField name="dateOfBirth" label="Date of Birth" className="sm:col-span-2">
-          <Input
-            name="dateOfBirth"
-            type="date"
-            value={formData.dateOfBirth}
-            onChange={handleChange}
-          />
-        </FormField>
-        <FormField name="address" label="Address" className="sm:col-span-2">
-          <Input
-            name="address"
-            value={formData.address}
-            onChange={handleChange}
-            placeholder="Enter your address"
-          />
-        </FormField>
-      </div>
-    </form>
-  );
+    <Section title="Personal details">
+      <form onSubmit={onSubmit} noValidate>
+        {serverError && <p role="alert" className="mb-3 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">{serverError}</p>}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="First name" htmlFor="firstName" error={errors.firstName?.message} hint={locked ? 'Locked after identity verification.' : undefined}>
+            <input id="firstName" className={inputCls} disabled={locked} {...register('firstName')} />
+          </Field>
+          <Field label="Last name" htmlFor="lastName" error={errors.lastName?.message}>
+            <input id="lastName" className={inputCls} disabled={locked} {...register('lastName')} />
+          </Field>
+          <Field label="Email address" htmlFor="email" hint="Email can’t be changed here.">
+            <input id="email" className={inputCls} value={profile.email} disabled readOnly />
+          </Field>
+          <Field label="Phone number" htmlFor="phone" error={errors.phone?.message}>
+            <div className="flex gap-2">
+              <select aria-label="Country code" className={`${inputCls} w-24`} {...register('dialCode')}>
+                {DIAL_CODES.map((c) => <option key={c}>{c}</option>)}
+              </select>
+              <input id="phone" inputMode="tel" placeholder="803 123 4567" className={inputCls} {...register('phone')} />
+            </div>
+          </Field>
+        </div>
+        <SaveBar visible={isDirty} pending={update.isPending} onReset={() => reset(toValues(profile))} />
+      </form>
+    </Section>
+  )
 }

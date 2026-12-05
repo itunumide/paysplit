@@ -1,103 +1,62 @@
-import { useState } from "react";
-import type { Profile } from "@/api/endpoints/dashboard";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { FormField } from "@/components/shared/FormField";
-import { Select } from "@/components/ui/select";
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/errors'
+import { parseAmount, toKobo, toNaira } from '@/lib/format'
+import { useSaveIncome } from '../hooks'
+import { incomeSchema, ordinal, type IncomeValues } from '../schemas'
+import type { Profile } from '../types'
+import { Field, inputCls, SaveBar, Section } from './ui'
 
-interface IncomeFormProps {
-  profile: Profile;
-}
+const toValues = (p: Profile): IncomeValues => ({
+  employerName: p.income?.employerName ?? '',
+  monthlyAmount: p.income ? String(toNaira(p.income.monthlyAmount)) : '',
+  paydayDay: String(p.income?.paydayDay ?? 28),
+})
 
-export function IncomeForm({ profile }: IncomeFormProps) {
-  const [formData, setFormData] = useState({
-    employmentType: profile.employmentType || "full-time",
-    employerName: profile.employerName || "",
-    jobTitle: profile.jobTitle || "",
-    annualIncome: profile.annualIncome?.toString() || "",
-    payFrequency: profile.payFrequency || "monthly",
-    nextPayDate: profile.nextPayDate || "",
-  });
+export function IncomeForm({ profile }: { profile: Profile }) {
+  const [serverError, setServerError] = useState('')
+  const save = useSaveIncome()
+  const { register, handleSubmit, reset, formState: { errors, isDirty } } = useForm<IncomeValues>({
+    resolver: zodResolver(incomeSchema), defaultValues: toValues(profile),
+  })
+  useEffect(() => reset(toValues(profile)), [profile, reset])
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: Implement save logic
-    console.log("Save income details:", formData);
-  };
+  const onSubmit = handleSubmit(async (v) => {
+    setServerError('')
+    try {
+      await save.mutateAsync({
+        employerName: v.employerName.trim(),
+        monthlyAmount: toKobo(parseAmount(v.monthlyAmount)),
+        paydayDay: Number(v.paydayDay),
+      })
+      toast.success('Salary details updated')
+    } catch (e) { setServerError(getErrorMessage(e)) }
+  })
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-slate-900">Income Details</h3>
-        <Button type="submit" className="gap-2">
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-          Save Changes
-        </Button>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField name="employmentType" label="Employment Type">
-          <Select name="employmentType" value={formData.employmentType} onValueChange={handleChange as any}>
-            <Select.Option value="full-time">Full-time</Select.Option>
-            <Select.Option value="part-time">Part-time</Select.Option>
-            <Select.Option value="contract">Contract</Select.Option>
-            <Select.Option value="freelance">Freelance</Select.Option>
-            <Select.Option value="self-employed">Self-employed</Select.Option>
-            <Select.Option value="unemployed">Unemployed</Select.Option>
-            <Select.Option value="student">Student</Select.Option>
-            <Select.Option value="retired">Retired</Select.Option>
-          </Select>
-        </FormField>
-        <FormField name="payFrequency" label="Pay Frequency">
-          <Select name="payFrequency" value={formData.payFrequency} onValueChange={handleChange as any}>
-            <Select.Option value="weekly">Weekly</Select.Option>
-            <Select.Option value="bi-weekly">Bi-weekly</Select.Option>
-            <Select.Option value="monthly">Monthly</Select.Option>
-            <Select.Option value="quarterly">Quarterly</Select.Option>
-            <Select.Option value="annually">Annually</Select.Option>
-          </Select>
-        </FormField>
-        <FormField name="employerName" label="Employer Name">
-          <Input
-            name="employerName"
-            value={formData.employerName}
-            onChange={handleChange}
-            placeholder="Enter employer name"
-          />
-        </FormField>
-        <FormField name="jobTitle" label="Job Title">
-          <Input
-            name="jobTitle"
-            value={formData.jobTitle}
-            onChange={handleChange}
-            placeholder="Enter job title"
-          />
-        </FormField>
-        <FormField name="annualIncome" label="Annual Income">
-          <Input
-            name="annualIncome"
-            type="number"
-            value={formData.annualIncome}
-            onChange={handleChange}
-            placeholder="Enter annual income"
-          />
-        </FormField>
-        <FormField name="nextPayDate" label="Next Pay Date">
-          <Input
-            name="nextPayDate"
-            type="date"
-            value={formData.nextPayDate}
-            onChange={handleChange}
-          />
-        </FormField>
-      </div>
-    </form>
-  );
+    <Section title="Salary Income Source">
+      <form onSubmit={onSubmit} noValidate>
+        {serverError && <p role="alert" className="mb-3 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">{serverError}</p>}
+        <Field label="Employer" htmlFor="employer" error={errors.employerName?.message}>
+          <input id="employer" className={inputCls} placeholder="e.g Talent Nation" maxLength={120} {...register('employerName')} />
+        </Field>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Field label="Monthly salary amount" htmlFor="salary" error={errors.monthlyAmount?.message}>
+            <div className="flex gap-2">
+              <span className={`${inputCls} flex w-24 items-center`}>NGN</span>
+              <input id="salary" inputMode="decimal" placeholder="₦850,000" className={inputCls} {...register('monthlyAmount')} />
+            </div>
+          </Field>
+          <Field label="Expected payday day of month" htmlFor="payday" hint="On 31, short months use their last day.">
+            <select id="payday" className={inputCls} {...register('paydayDay')}>
+              {Array.from({ length: 31 }, (_, i) => <option key={i + 1} value={i + 1}>{ordinal(i + 1)}</option>)}
+            </select>
+          </Field>
+        </div>
+        <SaveBar visible={isDirty} pending={save.isPending} onReset={() => reset(toValues(profile))} />
+      </form>
+    </Section>
+  )
 }

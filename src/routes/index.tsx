@@ -6,6 +6,7 @@ import DashboardPage from "@/pages/app/DashboardPage"
 import TransactionsPage from "@/pages/app/transactions/TransactionsPage"
 import SplitRulesPage from "@/pages/app/SplitRulesPage"
 import SetupPage from "@/pages/app/SetupPage"
+import ProfileSettingsPage from "@/pages/app/ProfileSettingsPage"
 import AuthPage from "@/pages/auth/AuthPage"
 import KycPage from "@/pages/KycPage"
 import ErrorPage from "@/pages/ErrorPage"
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
       { path: "settings", element: <div className="p-6">Settings</div> },
       { path: "kyc", element: <KycPage /> },
       { path: "setup", element: <SetupPage /> },
+      { path: "profile", element: <ProfileSettingsPage /> },
     ],
   },
   { path: "/admin/login", element: <div className="p-6">Admin Login</div> },

@@ -19,12 +19,22 @@ export function LogoMark({ className }: { className?: string }) {
 interface ModalProps {
   open: boolean;
   onClose: () => void;
-  size?: "sm" | "lg";
+  size?: "xs" | "sm" | "lg";
+  placement?: "center" | "drawer";
   hideClose?: boolean;
+  className?: string;
   children: ReactNode;
 }
 
-export function Modal({ open, onClose, size = "sm", hideClose, children }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  size = "sm",
+  placement = "center",
+  hideClose,
+  className,
+  children,
+}: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -33,6 +43,13 @@ export function Modal({ open, onClose, size = "sm", hideClose, children }: Modal
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  const sizeClass =
+    size === "sm" ? "max-w-[540px]" : size === "lg" ? "max-w-[800px]" : "max-w-[467px]";
+  const placementClass =
+    placement === "drawer"
+      ? "fixed inset-y-0 right-0 m-0 h-dvh max-h-dvh rounded-none open:slide-in-from-right-2"
+      : "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] rounded-3xl open:zoom-in-95";
 
   return (
     <dialog
@@ -46,10 +63,12 @@ export function Modal({ open, onClose, size = "sm", hideClose, children }: Modal
         if (e.target === ref.current) onClose();
       }}
       className={cn(
-        "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-y-auto rounded-3xl border-0 bg-background p-0 text-foreground shadow-2xl",
+        "overflow-y-auto border-0 bg-background p-0 text-foreground shadow-2xl",
         "backdrop:bg-black/20 backdrop:backdrop-blur-xs",
-        "open:animate-in open:fade-in-0 open:zoom-in-95 open:duration-200 motion-reduce:animate-none",
-        size === "sm" ? "max-w-[540px]" : "max-w-[800px]"
+        "open:animate-in open:fade-in-0 open:duration-200 motion-reduce:animate-none",
+        placementClass,
+        sizeClass,
+        className
       )}
     >
       {open && children}

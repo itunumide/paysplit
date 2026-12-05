@@ -1,36 +1,55 @@
-import type { Profile } from "@/api/endpoints/dashboard";
+import { Activity, ChevronRight, PiggyBank, Plane, Wallet } from 'lucide-react'
+import type { ComponentType } from 'react'
+import { Link } from 'react-router-dom'
+import { formatNaira } from '@/lib/format'
+import { useProfileWallets } from '../hooks'
 
-interface WalletsListProps {
-  profile?: Profile;
+// Full class strings so Tailwind can see them.
+const ACCENTS: Record<string, { row: string; icon: string }> = {
+  green: { row: 'from-green-50', icon: 'bg-green-600' },
+  orange: { row: 'from-orange-50', icon: 'bg-orange-500' },
+  purple: { row: 'from-purple-50', icon: 'bg-purple-500' },
+  blue: { row: 'from-sky-50', icon: 'bg-sky-500' },
+  red: { row: 'from-red-50', icon: 'bg-red-500' },
+  yellow: { row: 'from-yellow-50', icon: 'bg-yellow-500' },
+  teal: { row: 'from-teal-50', icon: 'bg-teal-500' },
+  pink: { row: 'from-pink-50', icon: 'bg-pink-500' },
+}
+const iconFor = (category: string): ComponentType<{ className?: string }> => {
+  const c = category.toLowerCase()
+  if (/travel|vacation|trip/.test(c)) return Plane
+  if (/emergency/.test(c)) return Activity
+  if (/saving|invest/.test(c)) return PiggyBank
+  return Wallet
 }
 
-export function WalletsList({ profile }: WalletsListProps) {
+export function WalletsList() {
+  const { data, isLoading, isError } = useProfileWallets()
   return (
-    <div className="space-y-3">
-      <h3 className="font-medium text-slate-900">Wallets</h3>
-      <div className="space-y-2">
-        {profile?.wallets?.map((wallet) => (
-          <div key={wallet.id} className="flex items-center justify-between rounded-xl bg-white p-3">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand/10 flex items-center justify-center">
-                <svg className="h-5 w-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-medium text-slate-900">{wallet.name}</p>
-                <p className="text-xs text-slate-500">{wallet.currency} • {wallet.type}</p>
-              </div>
-            </div>
-            <span className="font-semibold text-slate-900">
-              {wallet.balance.toLocaleString()} {wallet.currency}
-            </span>
-          </div>
-        ))}
-        {(!profile?.wallets || profile.wallets.length === 0) && (
-          <p className="text-sm text-slate-500 text-center py-4">No wallets found</p>
-        )}
-      </div>
-    </div>
-  );
+    <section>
+      <h2 className="mb-2.5 px-2 text-[15px] font-medium text-slate-700">Wallets</h2>
+      <ul className="space-y-1.5">
+        {isLoading && <li className="h-14 animate-pulse rounded-xl bg-slate-100" />}
+        {isError && <li className="rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">Couldn’t load your wallets.</li>}
+        {data?.length === 0 && <li className="rounded-xl border border-dashed border-slate-300 px-3 py-4 text-center text-sm text-slate-500">No wallets yet. Create one from Destination.</li>}
+        {data?.map((w) => {
+          const accent = ACCENTS[w.accent] ?? ACCENTS.blue
+          const Icon = iconFor(w.category)
+          return (
+            <li key={w.id}>
+              <Link to={`/wallets/${w.id}`} className={`flex items-center gap-3 rounded-xl bg-linear-to-r ${accent.row} to-white px-3 py-2.5 hover:shadow-sm`}>
+                <span className={`grid size-9 place-items-center rounded-lg text-white ${accent.icon}`}><Icon className="size-4.5" /></span>
+                <span className="flex-1">
+                  <span className="block text-[13px] font-medium text-slate-900">{w.name}</span>
+                  <span className="block text-[11px] text-slate-500">{w.category}</span>
+                </span>
+                <span className="text-sm font-semibold">{formatNaira(w.balance)}</span>
+                <ChevronRight className="size-4 text-slate-500" />
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
 }
