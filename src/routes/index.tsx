@@ -4,6 +4,8 @@ import { ProtectedRoute } from "./ProtectedRoute"
 import LandingPage from "@/pages/app/LandingPage"
 import DashboardPage from "@/pages/app/DashboardPage"
 import TransactionsPage from "@/pages/app/transactions/TransactionsPage"
+import SplitRulesPage from "@/pages/app/SplitRulesPage"
+import SetupPage from "@/pages/app/SetupPage"
 import AuthPage from "@/pages/auth/AuthPage"
 import KycPage from "@/pages/KycPage"
 import ErrorPage from "@/pages/ErrorPage"
@@ -22,10 +24,11 @@ export const router = createBrowserRouter([
       { path: "", element: <DashboardPage /> },
       { path: "wallets", element: <div className="p-6">Wallets</div> },
       { path: "beneficiaries", element: <div className="p-6">Beneficiaries</div> },
-      { path: "splits", element: <div className="p-6">Splits</div> },
+      { path: "splits", element: <SplitRulesPage /> },
       { path: "transactions", element: <TransactionsPage /> },
       { path: "settings", element: <div className="p-6">Settings</div> },
       { path: "kyc", element: <KycPage /> },
+      { path: "setup", element: <SetupPage /> },
     ],
   },
   { path: "/admin/login", element: <div className="p-6">Admin Login</div> },

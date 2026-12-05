@@ -1,6 +1,12 @@
 export const koboToNaira = (kobo: number): number => kobo / 100;
 export const nairaToKobo = (naira: number): number => Math.round(naira * 100);
 
+export const toNaira = koboToNaira;
+export const toKobo = nairaToKobo;
+
+/** Parse a user-typed amount ("₦1,500,000") into a number. */
+export const parseAmount = (s: string): number => Number(s.replace(/[₦,\s]/g, ""));
+
 export function formatNaira(kobo: number): string {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -35,7 +41,7 @@ export function formatDay(value: string | Date): string {
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(d);
 }
 
-function ordinal(n: number): string {
+export function ordinal(n: number): string {
   const s = ["th", "st", "nd", "rd"];
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
