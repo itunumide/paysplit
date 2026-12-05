@@ -60,7 +60,7 @@ export function ProfileStep({
     const national = v.phone.replace(/[\s-]/g, "").replace(/^0+/, "");
     const selected = list.find((c) => c.code === v.country) ?? initial;
     mutation.mutate(
-      { country: v.country, phoneNumber: `${v.dialCode}${national}` },
+      { countryCode: v.country, phoneNumber: `${v.dialCode}${national}` },
       { onSuccess: () => onDone(selected) }
     );
   });

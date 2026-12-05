@@ -31,7 +31,7 @@ export async function getCountries(): Promise<Country[]> {
 
 export const getKycStatus = () => api.get<unknown>("/kyc/status").then((r) => r.data);
 
-export const saveKycProfile = (body: { country: string; phoneNumber: string }) =>
+export const saveKycProfile = (body: { countryCode: string; phoneNumber: string }) =>
   api.put("/kyc/profile", body).then((r) => r.data);
 
 export const verifyNigeriaIdentity = (body: { method: "bvn" | "nin"; idNumber: string }) =>
