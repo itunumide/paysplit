@@ -3,6 +3,7 @@ import { AdminRoute } from "./AdminRoute"
 import { ProtectedRoute } from "./ProtectedRoute"
 import LandingPage from "@/pages/app/LandingPage"
 import AuthPage from "@/pages/auth/AuthPage"
+import KycPage from "@/pages/KycPage"
 
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "splits", element: <div className="p-6">Splits</div> },
       { path: "transactions", element: <div className="p-6">Transactions</div> },
       { path: "settings", element: <div className="p-6">Settings</div> },
+      { path: "kyc", element: <KycPage /> },
     ],
   },
   { path: "/admin/login", element: <div className="p-6">Admin Login</div> },

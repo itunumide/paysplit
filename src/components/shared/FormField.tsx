@@ -3,7 +3,7 @@ import type { InputHTMLAttributes } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const inputClass =
+export const inputClass =
   "h-14 w-full rounded-xl border border-input bg-background px-4 text-[15px] text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-4 focus:ring-primary/15 aria-[invalid=true]:border-destructive";
 
 interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
