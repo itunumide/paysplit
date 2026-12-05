@@ -2,11 +2,15 @@ import { createBrowserRouter } from "react-router-dom"
 import { AdminRoute } from "./AdminRoute"
 import { ProtectedRoute } from "./ProtectedRoute"
 import LandingPage from "@/pages/app/LandingPage"
+import DashboardPage from "@/pages/app/DashboardPage"
+import TransactionsPage from "@/pages/app/transactions/TransactionsPage"
 import AuthPage from "@/pages/auth/AuthPage"
 import KycPage from "@/pages/KycPage"
+import ErrorPage from "@/pages/ErrorPage"
+import NotFoundPage from "@/pages/NotFoundPage"
 
 export const router = createBrowserRouter([
-  { path: "/", element: <LandingPage /> },
+  { path: "/", element: <LandingPage />, errorElement: <ErrorPage /> },
   { path: "/login", element: <AuthPage initialView="login" /> },
   { path: "/register", element: <AuthPage initialView="register" /> },
   { path: "/verify-email", element: <div className="p-6">Verify Email</div> },
@@ -15,7 +19,7 @@ export const router = createBrowserRouter([
     path: "/app",
     element: <ProtectedRoute />,
     children: [
-      { path: "", element: <div className="p-6">Dashboard</div> },
+      { path: "", element: <DashboardPage /> },
       { path: "wallets", element: <div className="p-6">Wallets</div> },
       { path: "beneficiaries", element: <div className="p-6">Beneficiaries</div> },
       { path: "splits", element: <div className="p-6">Splits</div> },
@@ -35,4 +39,5 @@ export const router = createBrowserRouter([
       { path: "settings", element: <div className="p-6">Admin Settings</div> },
     ],
   },
+  { path: "*", element: <NotFoundPage /> },
 ])
