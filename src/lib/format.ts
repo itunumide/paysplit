@@ -27,6 +27,11 @@ export function formatCompactNaira(kobo: number): string {
   return compact.format(kobo / 100);
 }
 
+/** "NGN 1,234.56" — plain currency label without the ₦ symbol. */
+export function formatNairaPlain(kobo: number): string {
+  return `NGN ${(kobo / 100).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
 export function formatDate(value: string | Date): string {
   return new Intl.DateTimeFormat("en-NG", {
     dateStyle: "medium",
@@ -53,6 +58,9 @@ export function ordinal(n: number): string {
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
+
+/** "25th" — ordinal day-of-month label. */
+export const formatOrdinal = ordinal;
 
 /** { weekday: "Saturday", rest: "December 25th, 2025" } */
 export function formatLongDate(d: Date = new Date()): { weekday: string; rest: string } {

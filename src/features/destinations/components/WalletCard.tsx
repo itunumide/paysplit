@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 
 interface Props {
   w: WalletFull;
+  /** Read-only mode hides the "View wallet" link (e.g. when an admin views another user's wallet). */
+  readOnly?: boolean;
 }
 
 const ICON_COMPONENTS = {
@@ -22,7 +24,7 @@ const ICON_COMPONENTS = {
   wallet: Wallet,
 } as const;
 
-export function WalletCard({ w }: Props) {
+export function WalletCard({ w, readOnly }: Props) {
   const theme = accentOf(w.accentColor);
   const iconName = categoryIconName(w.categorySlug || w.categoryName);
   const Icon = ICON_COMPONENTS[iconName];
@@ -57,9 +59,11 @@ export function WalletCard({ w }: Props) {
 
       <div className="mt-6 flex items-center justify-between border-t border-dashed border-slate-300/70 pt-4 text-xs">
         <span className="text-slate-500">Created: {w.createdAt ? formatDay(w.createdAt) : "-"}</span>
-        <Link to={`/app/destinations/wallets/${w.id}`} className="flex items-center gap-1 font-medium text-slate-900 hover:underline focus-visible:outline-2 focus-visible:outline-brand">
-          View wallet <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        {!readOnly && (
+          <Link to={`/app/destinations/wallets/${w.id}`} className="flex items-center gap-1 font-medium text-slate-900 hover:underline focus-visible:outline-2 focus-visible:outline-brand">
+            View wallet <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </article>
   );

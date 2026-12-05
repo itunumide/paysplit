@@ -80,7 +80,7 @@ export interface WalletFull {
   createdAt: string;
 }
 
-function readWallet(w: unknown): WalletFull {
+export function readWallet(w: unknown): WalletFull {
   const balance = num(w, "balance", "availableBalance", "balance.available");
   const t = num(w, "targetAmount", "target", "goal.target");
   const target = t > 0 ? t : null;
@@ -183,7 +183,7 @@ export interface BeneficiaryItem {
 
 const mask = (n: string) => (n.length >= 4 ? `*****${n.slice(-4)}` : n);
 
-function readBeneficiary(b: unknown): BeneficiaryItem {
+export function readBeneficiary(b: unknown): BeneficiaryItem {
   const full = text(b, "accountNumber");
   return {
     id: text(b, "id"),

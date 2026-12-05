@@ -9,6 +9,9 @@ import ProfileSettingsPage from "@/pages/app/ProfileSettingsPage"
 import AuthPage from "@/pages/auth/AuthPage"
 import AdminLoginPage from "@/pages/admin/AdminLoginPage"
 import AdminSettingsPage from "@/features/admin-settings/pages/AdminSettingsPage"
+import ManageUsersPage from "@/features/admin/ManageUsersPage"
+import UserDetailPage from "@/features/admin/UserDetailPage"
+import { AdminShell } from "@/components/layout/AdminShell"
 import { RequireAdmin } from "./RequireAdmin"
 import KycPage from "@/pages/KycPage"
 import ErrorPage from "@/pages/ErrorPage"
@@ -44,10 +47,17 @@ export const router = createBrowserRouter([
     path: "/admin",
     element: <RequireAdmin />,
     children: [
-      { path: "", element: <div className="p-6">Admin Dashboard</div> },
-      { path: "users", element: <div className="p-6">Users</div> },
-      { path: "pay-ins", element: <div className="p-6">Pay-ins</div> },
-      { path: "settings", element: <AdminSettingsPage /> },
+      {
+        element: <AdminShell />,
+        errorElement: <ErrorPage compact />,
+        children: [
+          { index: true, element: <div className="p-8">Overview (next)</div> },
+          { path: "users", element: <ManageUsersPage /> },
+          { path: "users/:id", element: <UserDetailPage /> },
+          { path: "settings", element: <AdminSettingsPage /> },
+          { path: "*", element: <NotFoundPage compact /> },
+        ],
+      },
     ],
   },
   { path: "*", element: <NotFoundPage /> },
