@@ -48,6 +48,24 @@ export function formatLongDate(d: Date = new Date()): { weekday: string; rest: s
   return { weekday, rest: `${month} ${ordinal(d.getDate())}, ${d.getFullYear()}` };
 }
 
+/** "Nov 21, 2025 | 12:00PM" (table rows) */
+export function formatTableDate(value: string | Date): string {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "-";
+  return `${formatDay(d)} | ${time12(d, "numeric").replace(" ", "")}`;
+}
+
+/** "Oct 25, 2026 at 09:00 AM" (receipts) */
+export function formatTimestamp(value: string | Date): string {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "-";
+  return `${formatDay(d)} at ${time12(d, "2-digit")}`;
+}
+
+function time12(d: Date, digits: "numeric" | "2-digit") {
+  return new Intl.DateTimeFormat("en-US", { hour: digits, minute: "2-digit", hour12: true }).format(d);
+}
+
 export function greeting(d: Date = new Date()): string {
   const h = d.getHours();
   return h < 12 ? "Good Morning" : h < 17 ? "Good Afternoon" : "Good Evening";

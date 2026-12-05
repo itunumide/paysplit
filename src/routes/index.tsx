@@ -23,7 +23,7 @@ export const router = createBrowserRouter([
       { path: "wallets", element: <div className="p-6">Wallets</div> },
       { path: "beneficiaries", element: <div className="p-6">Beneficiaries</div> },
       { path: "splits", element: <div className="p-6">Splits</div> },
-      { path: "transactions", element: <div className="p-6">Transactions</div> },
+      { path: "transactions", element: <TransactionsPage /> },
       { path: "settings", element: <div className="p-6">Settings</div> },
       { path: "kyc", element: <KycPage /> },
     ],
