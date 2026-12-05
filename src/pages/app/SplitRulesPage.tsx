@@ -41,6 +41,7 @@ export default function SplitRulesPage() {
   const to = Math.min(page * LIMIT, total)
 
   useEffect(() => setPage(1), [status, search])
+  // Step back if the last row of a later page was deleted.
   useEffect(() => { if (page > 1 && !rules.isFetching && items.length === 0) setPage((p) => p - 1) }, [items.length, page, rules.isFetching])
 
   const openForm = (r: SplitRule | null) => { setEditing(r); setFormOpen(true) }
@@ -48,18 +49,7 @@ export default function SplitRulesPage() {
   const toggle = async (r: SplitRule) => {
     const next = r.status === 'active' ? 'paused' : 'active'
     try {
-      await update.mutateAsync({
-        id: r.id,
-        body: {
-          name: r.name,
-          priority: r.priority,
-          destinationType: r.destinationType,
-          method: r.method,
-          value: r.method === 'fixed' ? r.value : r.value,
-          ...(r.destinationType === 'wallet' ? { walletId: r.destinationId } : { beneficiaryId: r.destinationId }),
-          status: next,
-        },
-      })
+      await update.mutateAsync({ id: r.id, body: { status: next } })
       toast.success(next === 'paused' ? 'Rule paused' : 'Rule resumed')
     } catch (e) {
       toast.error(getErrorMessage(e))

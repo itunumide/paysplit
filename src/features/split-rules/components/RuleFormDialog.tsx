@@ -4,10 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { getErrorMessage } from '@/lib/errors'
 import { formatNaira, toKobo, toNaira } from '@/lib/format'
-import { useCreateRule, useUpdateRule, useAllRules, useBeneficiaries, useWallets } from '@/features/split-rules/hooks'
-import { parseValue, ruleFormSchema, type RuleFormValues } from '../schema'
-import type { RuleMethod, RulePayload, SplitRule } from '../types'
-import { Modal, ModalHeader, ModalButton } from '@/components/shared/Modal'
+import { useAllRules, useBeneficiaries, useCreateRule, useUpdateRule, useWallets } from '@/features/split-rules/hooks'
+import { parseValue, ruleFormSchema, type RuleFormValues } from '@/features/split-rules/schema'
+import type { RuleMethod, RulePayload, SplitRule } from '@/features/split-rules/types'
+import { Modal } from '@/components/shared/Modal'
 
 interface Props { open: boolean; onOpenChange: (o: boolean) => void; rule: SplitRule | null }
 
@@ -19,9 +19,9 @@ export function RuleFormDialog({ open, onOpenChange, rule }: Props) {
   const [serverError, setServerError] = useState('')
   const create = useCreateRule()
   const update = useUpdateRule()
-  const wallets = useWallets()
-  const beneficiaries = useBeneficiaries()
-  const allRules = useAllRules()
+  const wallets = useWallets(open)
+  const beneficiaries = useBeneficiaries(open)
+  const allRules = useAllRules(open)
 
   const { register, handleSubmit, reset, watch, setValue, formState: { errors } } = useForm<RuleFormValues>({
     resolver: zodResolver(ruleFormSchema),
@@ -43,12 +43,12 @@ export function RuleFormDialog({ open, onOpenChange, rule }: Props) {
 
   const destinationType = watch('destinationType')
   const method = watch('method')
-  const taken = useMemo(() => new Set((allRules.data ?? []).map((r: SplitRule) => r.destinationId)), [allRules.data])
+  const taken = useMemo(() => new Set((allRules.data?.items ?? []).map((r) => r.destinationId)), [allRules.data])
 
-  const options = (destinationType === 'wallet' ? wallets.data ?? [] : (beneficiaries.data ?? []).filter((b: { paused: boolean; id: string }) => !b.paused || b.id === rule?.destinationId))
-    .map((d: { id: string; name: string; balance?: number; bankName?: string }) => ({
+  const options = (destinationType === 'wallet' ? wallets.data ?? [] : (beneficiaries.data ?? []).filter((b) => !b.paused || b.id === rule?.destinationId))
+    .map((d) => ({
       id: d.id,
-      label: 'balance' in d && d.balance !== undefined ? `${d.name} (current bal: ${formatNaira(d.balance)})` : `${d.name} (${d.bankName})`,
+      label: 'balance' in d ? `${d.name} (current bal: ${formatNaira(d.balance)})` : `${d.name} (${d.bankName})`,
       disabled: taken.has(d.id) && d.id !== rule?.destinationId,
     }))
   const optionsLoading = destinationType === 'wallet' ? wallets.isLoading : beneficiaries.isLoading
@@ -80,13 +80,11 @@ export function RuleFormDialog({ open, onOpenChange, rule }: Props) {
   return (
     <Modal
       open={open}
-      onClose={() => onOpenChange(false)}
+      onOpenChange={onOpenChange}
+      title={editing ? 'Edit Split Rule' : 'Create Split Rule'}
+      description="Configure automatic distribution of incoming funds according to your rules."
     >
-      <ModalHeader
-        title={editing ? 'Edit Split Rule' : 'Create Split Rule'}
-        subtitle="Configure automatic distribution of incoming funds according to your rules."
-      />
-      <form onSubmit={onSubmit} noValidate className="space-y-4 px-6 pb-6">
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
         {serverError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">{serverError}</p>}
 
         <div className="grid grid-cols-2 gap-3.5">
@@ -149,12 +147,10 @@ export function RuleFormDialog({ open, onOpenChange, rule }: Props) {
           {errors.value && <p className="mt-1 text-xs text-red-600">{errors.value.message}</p>}
         </div>
 
-        <ModalButton variant="primary" type="submit" loading={pending} className="w-full">
+        <button type="submit" disabled={pending} className="w-full rounded-lg bg-[#2fa3f7] py-3.5 text-sm font-medium text-white hover:bg-[#1d8de0] disabled:opacity-60">
           {pending ? 'Saving…' : editing ? 'Save changes' : 'Activate Split Rule'}
-        </ModalButton>
-        <ModalButton variant="outline" type="button" onClick={() => onOpenChange(false)} className="w-full">
-          Cancel
-        </ModalButton>
+        </button>
+        <button type="button" onClick={() => onOpenChange(false)} className="w-full rounded-lg border border-slate-200 py-3 text-sm hover:bg-slate-50">Cancel</button>
       </form>
     </Modal>
   )

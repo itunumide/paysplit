@@ -1,19 +1,21 @@
 import { z } from 'zod'
 
-export const ruleFormSchema = z.object({
-  name: z.string().min(1, 'Rule name is required').max(80, 'Rule name too long'),
-  priority: z.string().min(1, 'Priority is required').refine((v) => Number(v) >= 1 && Number(v) <= 100, 'Priority must be 1-100'),
-  destinationType: z.enum(['wallet', 'beneficiary']),
-  destinationId: z.string().min(1, 'Select a destination'),
-  method: z.enum(['fixed', 'percentage']),
-  value: z.string().min(1, 'Value is required').refine((v) => {
-    const n = parseFloat(v)
-    return !isNaN(n) && n > 0
-  }, 'Enter a valid positive number'),
-})
+export const ruleFormSchema = z
+  .object({
+    name: z.string().trim().min(1, 'Give the rule a name.').max(80, 'Keep the name under 80 characters.'),
+    priority: z.string(),
+    destinationType: z.enum(['wallet', 'beneficiary']),
+    destinationId: z.string().min(1, 'Choose where the money goes.'),
+    method: z.enum(['fixed', 'percentage']),
+    value: z.string().trim().min(1, 'Enter a value.'),
+  })
+  .superRefine((v, ctx) => {
+    const n = Number(v.value.replace(/[₦,\s]/g, ''))
+    const bad = (message: string) => ctx.addIssue({ code: 'custom', path: ['value'], message })
+    if (!Number.isFinite(n) || n <= 0) return bad('Enter a value greater than zero.')
+    if (v.method === 'percentage' && (n > 100 || Math.round(n * 100) !== n * 100))
+      bad('Use a percentage up to 100 with at most 2 decimals.')
+  })
 
 export type RuleFormValues = z.infer<typeof ruleFormSchema>
-
-export function parseValue(value: string): number {
-  return parseFloat(value)
-}
+export const parseValue = (s: string) => Number(s.replace(/[₦,\s]/g, ''))

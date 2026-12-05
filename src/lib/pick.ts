@@ -37,3 +37,12 @@ export function list(obj: unknown, ...paths: string[]): unknown[] {
   }
   return [];
 }
+
+/** Pick a nested object by trying multiple paths. */
+export function pick(obj: unknown, ...paths: string[]): unknown {
+  for (const p of paths) {
+    const v = getPath(obj, p);
+    if (v !== null && v !== undefined && typeof v === "object") return v;
+  }
+  return undefined;
+}

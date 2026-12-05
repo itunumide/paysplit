@@ -29,7 +29,7 @@ function kindOf(t: unknown, signed: number): TxKind {
   return signed > 0 ? "salary" : "wallet";
 }
 
-function normalize(t: unknown): TransactionItem {
+export function normalize(t: unknown): TransactionItem {
   const signedAmount = num(t, "signedAmount", "amount");
   return {
     id: text(t, "id", "reference"),

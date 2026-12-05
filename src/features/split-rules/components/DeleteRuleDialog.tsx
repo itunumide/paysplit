@@ -1,47 +1,29 @@
-import { useMutation } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { Modal, ModalHeader, ModalButton } from "@/components/shared/Modal";
-import { deleteSplitRule } from "@/api/endpoints/split-rules";
-import { getErrorMessage } from "@/lib/errors";
-import type { SplitRule } from "../types";
+import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/errors'
+import { useDeleteRule } from '@/features/split-rules/hooks'
+import type { SplitRule } from '@/features/split-rules/types'
+import { Modal } from '@/components/shared/Modal'
 
-interface DeleteRuleDialogProps {
-  rule: SplitRule | null;
-  onClose: () => void;
-}
-
-export function DeleteRuleDialog({ rule, onClose }: DeleteRuleDialogProps) {
-  const mutation = useMutation({ mutationFn: deleteSplitRule });
-
-  const handleDelete = async () => {
-    if (!rule) return;
+export function DeleteRuleDialog({ rule, onClose }: { rule: SplitRule | null; onClose: () => void }) {
+  const del = useDeleteRule()
+  const confirm = async () => {
+    if (!rule) return
     try {
-      await mutation.mutateAsync(rule.id);
-      toast.success("Rule deleted");
-      onClose();
+      await del.mutateAsync(rule.id)
+      toast.success('Rule deleted')
+      onClose()
     } catch (e) {
-      toast.error(getErrorMessage(e));
+      toast.error(getErrorMessage(e))
     }
-  };
-
-  if (!rule) return null;
-
+  }
   return (
-    <Modal open={!!rule} onClose={onClose} size="sm" hideClose>
-      <ModalHeader title="Delete Split Rule" subtitle="This action cannot be undone." />
-      <div className="px-6 pb-6">
-        <p className="text-sm text-slate-600">
-          Are you sure you want to delete <span className="font-medium">{rule.name}</span>?
-        </p>
-        <div className="mt-6 flex gap-3">
-          <ModalButton variant="outline" onClick={onClose} className="flex-1">
-            Cancel
-          </ModalButton>
-          <ModalButton variant="primary" onClick={handleDelete} loading={mutation.isPending} className="flex-1">
-            {mutation.isPending ? "Deleting…" : "Delete"}
-          </ModalButton>
-        </div>
+    <Modal open={!!rule} onOpenChange={(o: boolean) => !o && onClose()} title="Delete this rule?" description={rule ? `“${rule.name}” will stop running. Past transactions stay in your history.` : ''}>
+      <div className="grid grid-cols-2 gap-3">
+        <button onClick={onClose} className="rounded-lg border border-slate-200 py-3 text-sm hover:bg-slate-50">Keep rule</button>
+        <button onClick={confirm} disabled={del.isPending} className="rounded-lg bg-red-600 py-3 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-60">
+          {del.isPending ? 'Deleting…' : 'Delete rule'}
+        </button>
       </div>
     </Modal>
-  );
+  )
 }

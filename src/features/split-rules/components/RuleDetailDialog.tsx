@@ -1,46 +1,27 @@
-import { formatNaira } from "@/lib/format";
-import { Modal, ModalHeader } from "@/components/shared/Modal";
-import type { SplitRule } from "../types";
+import { formatDate, formatNaira } from '@/lib/format'
+import type { SplitRule } from '@/features/split-rules/types'
+import { Modal } from '@/components/shared/Modal'
 
-interface RuleDetailDialogProps {
-  rule: SplitRule | null;
-  onClose: () => void;
-}
+export const ruleValue = (r: SplitRule) => (r.method === 'percentage' ? `${r.value}%` : formatNaira(r.value))
 
-export function RuleDetailDialog({ rule, onClose }: RuleDetailDialogProps) {
-  if (!rule) return null;
-
+export function RuleDetailDialog({ rule, onClose }: { rule: SplitRule | null; onClose: () => void }) {
+  const rows: [string, string][] = rule
+    ? [
+        ['Destination', `${rule.destinationName} (${rule.destinationType})`],
+        ['Method', rule.method === 'percentage' ? 'Percentage' : 'Fixed amount'],
+        ['Value', ruleValue(rule)],
+        ['Priority', String(rule.priority)],
+        ['Status', rule.status === 'active' ? 'Active' : 'Paused'],
+        ['Created', rule.createdAt ? formatDate(rule.createdAt) : '–'],
+        ['Allocated this month', formatNaira(rule.allocatedThisMonth)],
+      ]
+    : []
   return (
-    <Modal open={!!rule} onClose={onClose} size="lg" hideClose>
-      <ModalHeader title={rule.name} subtitle={`Priority ${rule.priority} · ${rule.status}`} />
-      <div className="px-6 pb-6">
-        <dl className="space-y-4 text-sm">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-            <dt className="text-slate-500">Destination Type</dt>
-            <dd className="font-medium capitalize">{rule.destinationType}</dd>
-
-            <dt className="text-slate-500">Destination ID</dt>
-            <dd className="font-medium">{rule.destinationId}</dd>
-
-            <dt className="text-slate-500">Method</dt>
-            <dd className="font-medium capitalize">{rule.method}</dd>
-
-            <dt className="text-slate-500">Value</dt>
-            <dd className="font-medium">
-              {rule.method === "fixed" ? formatNaira(rule.value) : `${rule.value}%`}
-            </dd>
-
-            <dt className="text-slate-500">Status</dt>
-            <dd className="font-medium capitalize">{rule.status}</dd>
-
-            <dt className="text-slate-500">Created</dt>
-            <dd className="font-medium">{new Date(rule.createdAt).toLocaleDateString()}</dd>
-
-            <dt className="text-slate-500">Updated</dt>
-            <dd className="font-medium">{new Date(rule.updatedAt).toLocaleDateString()}</dd>
-          </div>
-        </dl>
-      </div>
+    <Modal open={!!rule} onOpenChange={(o: boolean) => !o && onClose()} title="Rule details" description={rule?.name}>
+      <dl className="grid grid-cols-[140px_1fr] gap-x-3 gap-y-2.5 text-sm">
+        {rows.map(([k, v]) => (<div key={k} className="contents"><dt className="text-slate-500">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      <button onClick={onClose} className="mt-6 w-full rounded-lg border border-slate-200 py-3 text-sm hover:bg-slate-50">Close</button>
     </Modal>
-  );
+  )
 }

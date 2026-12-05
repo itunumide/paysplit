@@ -25,7 +25,8 @@ function mapRule(it: unknown): SplitRule {
     value: num(it, "value"),
     status: asStatus(text(it, "status")),
     createdAt: text(it, "createdAt"),
-    updatedAt: text(it, "updatedAt"),
+    allocatedThisMonth: num(it, "allocatedThisMonth", "allocated"),
+    destinationName: text(it, "destinationName", "destination", "wallet.name", "beneficiary.name", "beneficiary.accountName"),
   };
 }
 

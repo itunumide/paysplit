@@ -1,40 +1,41 @@
-export type StatusFilter = 'all' | 'active' | 'paused'
-
+export type RuleStatus = 'active' | 'paused'
+export type DestinationType = 'wallet' | 'beneficiary'
 export type RuleMethod = 'fixed' | 'percentage'
+export type StatusFilter = 'all' | RuleStatus
 
 export interface SplitRule {
   id: string
   name: string
   priority: number
-  destinationType: 'wallet' | 'beneficiary'
-  destinationId: string
   method: RuleMethod
+  /** fixed: kobo, percentage: percent (up to 2 decimals) */
   value: number
-  status: 'active' | 'paused'
-  createdAt: string
-  updatedAt: string
+  status: RuleStatus
+  destinationType: DestinationType
+  destinationId: string
+  destinationName: string
+  createdAt?: string
+  allocatedThisMonth: number
 }
+
+export interface RuleSummary {
+  salaryBaseline: number
+  totalAllocated: number
+  remainder: number
+}
+
+export interface Paginated<T> { items: T[]; total: number }
 
 export interface RulePayload {
   name: string
   priority: number
-  destinationType: 'wallet' | 'beneficiary'
-  method: RuleMethod
-  value: number
+  destinationType: DestinationType
   walletId?: string
   beneficiaryId?: string
-  status?: 'active' | 'paused'
+  method: RuleMethod
+  value: number
+  status?: RuleStatus
 }
 
-export interface Wallet {
-  id: string
-  name: string
-  balance: number
-}
-
-export interface Beneficiary {
-  id: string
-  name: string
-  bankName: string
-  paused: boolean
-}
+export interface WalletOption { id: string; name: string; balance: number }
+export interface BeneficiaryOption { id: string; name: string; bankName: string; paused: boolean }

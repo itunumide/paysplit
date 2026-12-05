@@ -1,5 +1,4 @@
 import { createBrowserRouter } from "react-router-dom"
-import { AdminRoute } from "./AdminRoute"
 import { ProtectedRoute } from "./ProtectedRoute"
 import LandingPage from "@/pages/app/LandingPage"
 import DashboardPage from "@/pages/app/DashboardPage"
@@ -8,9 +7,15 @@ import SplitRulesPage from "@/pages/app/SplitRulesPage"
 import SetupPage from "@/pages/app/SetupPage"
 import ProfileSettingsPage from "@/pages/app/ProfileSettingsPage"
 import AuthPage from "@/pages/auth/AuthPage"
+import AdminLoginPage from "@/pages/admin/AdminLoginPage"
+import AdminSettingsPage from "@/features/admin-settings/pages/AdminSettingsPage"
+import { RequireAdmin } from "./RequireAdmin"
 import KycPage from "@/pages/KycPage"
 import ErrorPage from "@/pages/ErrorPage"
 import NotFoundPage from "@/pages/NotFoundPage"
+import DestinationsPage from "@/pages/app/destinations/DestinationsPage"
+import WalletDetailPage from "@/pages/app/destinations/WalletDetailPage"
+import BeneficiaryDetailPage from "@/pages/app/destinations/BeneficiaryDetailPage"
 
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage />, errorElement: <ErrorPage /> },
@@ -23,8 +28,9 @@ export const router = createBrowserRouter([
     element: <ProtectedRoute />,
     children: [
       { path: "", element: <DashboardPage /> },
-      { path: "wallets", element: <div className="p-6">Wallets</div> },
-      { path: "beneficiaries", element: <div className="p-6">Beneficiaries</div> },
+      { path: "destinations", element: <DestinationsPage /> },
+      { path: "destinations/wallets/:id", element: <WalletDetailPage /> },
+      { path: "destinations/beneficiaries/:id", element: <BeneficiaryDetailPage /> },
       { path: "splits", element: <SplitRulesPage /> },
       { path: "transactions", element: <TransactionsPage /> },
       { path: "settings", element: <div className="p-6">Settings</div> },
@@ -33,15 +39,15 @@ export const router = createBrowserRouter([
       { path: "profile", element: <ProfileSettingsPage /> },
     ],
   },
-  { path: "/admin/login", element: <div className="p-6">Admin Login</div> },
+  { path: "/admin/login", element: <AdminLoginPage /> },
   {
     path: "/admin",
-    element: <AdminRoute />,
+    element: <RequireAdmin />,
     children: [
       { path: "", element: <div className="p-6">Admin Dashboard</div> },
       { path: "users", element: <div className="p-6">Users</div> },
       { path: "pay-ins", element: <div className="p-6">Pay-ins</div> },
-      { path: "settings", element: <div className="p-6">Admin Settings</div> },
+      { path: "settings", element: <AdminSettingsPage /> },
     ],
   },
   { path: "*", element: <NotFoundPage /> },
