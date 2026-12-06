@@ -74,18 +74,21 @@ export function Modal(props: ModalProps) {
   return (
     <Dialog.Root open={true} onOpenChange={() => {}}>
       <Dialog.Portal>
-        <div className="fixed inset-0 z-40 bg-slate-900/50" onClick={handleClose} />
+        <div
+          className=" fixed inset-0 z-40 bg-slate-900/50"
+          onClick={handleClose}
+        />
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby={MODAL_TITLE_ID}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 overflow-y-auto border-0 bg-white p-0 text-slate-900 shadow-2xl',
-            'open:animate-in open:fade-in-0 open:duration-200 motion-reduce:animate-none',
+            "fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 overflow-y-auto border-0 bg-white p-0 text-slate-900 shadow-2xl",
+            "open:animate-in open:fade-in-0 open:duration-200 motion-reduce:animate-none",
             placementClass,
             sizeClass,
-            className
+            className,
           )}
         >
           {children}
@@ -102,7 +105,7 @@ export function Modal(props: ModalProps) {
         </div>
       </Dialog.Portal>
     </Dialog.Root>
-  )
+  );
 }
 
 export function ModalHeader({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -135,7 +138,7 @@ export function ModalButton({
       disabled={disabled || loading}
       aria-busy={loading}
       className={cn(
-        'h-14 w-full rounded-xl text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60',
+        'h-14 w-full rounded-xl text-[15px]  font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60',
         variant === 'primary'
           ? 'bg-primary text-primary-foreground hover:bg-brand-hover'
           : 'border border-border bg-background text-foreground hover:bg-muted',
