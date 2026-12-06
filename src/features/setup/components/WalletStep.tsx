@@ -36,7 +36,10 @@ export function WalletStep({ walletId, onSaved, onBack }: Props) {
 
   const noTarget = watch('noTarget')
   const accent = watch('accentColor')
-  const colorList = colors.data?.length ? colors.data : FALLBACK_COLORS
+  const validColors = new Set(Object.keys(ACCENT_HEX))
+  const colorList = (colors.data?.length ? colors.data : FALLBACK_COLORS)
+    .filter(Boolean)
+    .filter((c) => validColors.has(c)) as string[]
 
   const onSubmit = handleSubmit(async (v) => {
     setServerError('')

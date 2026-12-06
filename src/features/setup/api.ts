@@ -29,7 +29,11 @@ export async function fetchCategories(): Promise<(Option & { slug: string })[]> 
 }
 export async function fetchAccentColors(): Promise<string[]> {
   const { data } = await api.get<Any>('/wallets/accent-colors')
-  return list(data).map((c) => (typeof c === 'string' ? c : c.value ?? c.slug ?? c.id ?? c.name))
+  return list(data).map((c) => {
+    if (typeof c === 'string') return c
+    // Try common property names for color values
+    return c.value ?? c.slug ?? c.id ?? c.name ?? c.color ?? c.hex ?? c.code ?? c.key ?? 'green'
+  }).filter(Boolean) as string[]
 }
 
 export interface WalletBody { name: string; categoryId: string; accentColor: string; targetAmount: number | null }
