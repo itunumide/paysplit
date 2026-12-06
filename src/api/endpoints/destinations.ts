@@ -37,11 +37,28 @@ export async function getCategories(): Promise<Category[]> {
 
 export const FALLBACK_ACCENTS = ["green", "orange", "purple", "blue", "red", "yellow", "teal", "pink"];
 
+const HEX_TO_NAME: Record<string, string> = {
+  '#22a447': 'green', '#1fb33a': 'green', '#34c759': 'green',
+  '#f5582a': 'orange', '#f97316': 'orange',
+  '#8b3df5': 'purple', '#8b5cf6': 'purple',
+  '#4ba3f2': 'blue', '#2fa3f7': 'blue', '#33a7f5': 'blue',
+  '#e5484d': 'red', '#ef4444': 'red', '#ff383c': 'red',
+  '#f5b82a': 'yellow', '#eab308': 'yellow', '#ff9538': 'yellow',
+  '#14b8a6': 'teal',
+  '#ec4899': 'pink',
+};
+
 export async function getAccentColors(): Promise<string[]> {
   try {
     const r = (await api.get<unknown>("/wallets/accent-colors")).data;
     const colors = list(r, "items", "data", "colors")
-      .map((c) => (typeof c === "string" ? c : text(c, "value", "name", "slug", "id")))
+      .map((c) => {
+        if (typeof c === "string") {
+          const lower = c.toLowerCase()
+          return HEX_TO_NAME[lower] ?? lower
+        }
+        return text(c, "value", "name", "slug", "id")
+      })
       .filter(Boolean);
     return colors.length ? colors : FALLBACK_ACCENTS;
   } catch {
@@ -100,7 +117,7 @@ export function readWallet(w: unknown): WalletFull {
 
 export async function getWalletsFull(): Promise<WalletFull[]> {
   const r = dev("wallets (full)", (await api.get<unknown>("/wallets")).data);
-  return list(r, "items", "data", "wallets").map(readWallet);
+  return (Array.isArray(r) ? r : list(r, "items", "data", "wallets")).map(readWallet);
 }
 
 export interface WalletDetail extends WalletFull {

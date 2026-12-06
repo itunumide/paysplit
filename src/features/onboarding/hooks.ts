@@ -31,6 +31,8 @@ export function useOnboarding() {
     percent: Math.min(100, Math.max(0, percent)),
     startStep: progress.data?.startStep ?? 0,
     complete: steps.every((s) => s.state === 'done'),
+    needsKyc: kycState !== 'done',
+    needsSetup: !setupDone,
     isLoading: progress.isLoading || kyc.isLoading,
     isError: progress.isError || kyc.isError,
     refetch: () => { progress.refetch(); kyc.refetch() },

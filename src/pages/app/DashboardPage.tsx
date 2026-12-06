@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FileText, Plus, Upload } from "lucide-react";
 import { exportStatement } from "@/api/endpoints/dashboard";
-import { useNotifications, useProfile, useSetupPercent, useSummary } from "@/api/hooks/dashboard";
+import { useNotifications, useProfile, useSummary } from "@/api/hooks/dashboard";
 import { CashFlowChart } from "@/features/dashboard/CashFlowChart";
 import { RecentActivity } from "@/features/dashboard/RecentActivity";
 import { SalaryPartition } from "@/features/dashboard/SalaryPartition";
@@ -11,7 +11,7 @@ import { StatsRow } from "@/features/dashboard/StatsRow";
 import { formatLongDate, greeting } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
-import { NotificationBell } from "@/features/notifications/components";
+import { useOnboarding } from "@/features/onboarding/hooks";
 
 /* ---------- hero ---------- */
 
@@ -125,8 +125,9 @@ function HeroBanner({ firstName, needsOnboarding }: { firstName: string; needsOn
 
 /* ---------- onboarding prompt ---------- */
 
-function OnboardingBanner() {
+function OnboardingBanner({ needsKyc }: { needsKyc: boolean }) {
   const navigate = useNavigate();
+  const isKyc = needsKyc;
   return (
     <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-sky-100 bg-gradient-to-r from-sky-50 to-white p-4 sm:flex-row sm:items-center sm:p-5">
       <div className="flex items-center gap-4">
@@ -134,18 +135,20 @@ function OnboardingBanner() {
           <FileText size={22} aria-hidden="true" />
         </span>
         <div>
-          <p className="text-sm font-semibold text-brand">Complete Onboarding</p>
+          <p className="text-sm font-semibold text-brand">{isKyc ? 'Complete KYC' : 'Complete Setup'}</p>
           <p className="text-[13px] text-slate-600">
-            Verify your account to unlock splitting and get a dedicated account number
+            {isKyc 
+              ? 'Verify your account to unlock splitting and get a dedicated account number' 
+              : 'Add your income source, create a wallet, and set your first split rule'}
           </p>
         </div>
       </div>
       <button
         type="button"
-        onClick={() => navigate("/app/kyc")}
+        onClick={() => navigate(isKyc ? "/app/kyc" : "/app/setup")}
         className="h-12 shrink-0 rounded-xl bg-brand px-6 text-sm font-medium text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        Complete Onboarding →
+        {isKyc ? 'Complete KYC →' : 'Start Setup →'}
       </button>
     </div>
   );
@@ -156,10 +159,10 @@ function OnboardingBanner() {
 export default function DashboardPage() {
   const summary = useSummary();
   const profile = useProfile();
-  const setup = useSetupPercent();
+  const onboarding = useOnboarding();
   const storeName = useAuthStore((s) => s.user?.firstName);
   const firstName = profile.data?.firstName || storeName || "";
-  const needsOnboarding = setup.isSuccess && setup.data < 100;
+  const needsOnboarding = !onboarding.isLoading && !onboarding.isError && !onboarding.complete;
 
   return (
     <main>
@@ -173,7 +176,7 @@ export default function DashboardPage() {
             </button>
           </div>
         )}
-        {needsOnboarding && <OnboardingBanner />}
+        {needsOnboarding && <OnboardingBanner needsKyc={onboarding.needsKyc} />}
         <StatsRow />
 
         <div className="rounded-[28px] border border-slate-200 bg-white/70 p-3">

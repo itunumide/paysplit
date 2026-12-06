@@ -13,8 +13,11 @@ import { StepFooter, StepTitle } from './StepChrome'
 const ACCENT_HEX: Record<string, string> = {
   green: '#1fb33a', orange: '#f97316', purple: '#8b5cf6', blue: '#2fa3f7', red: '#ef4444', yellow: '#eab308', teal: '#14b8a6', pink: '#ec4899',
 }
-const FALLBACK_COLORS = Object.keys(ACCENT_HEX)
+const HEX_TO_NAME: Record<string, string> = Object.fromEntries(Object.entries(ACCENT_HEX).map(([k, v]) => [v.toLowerCase(), k]))
+const FALLBACK_COLORS = ['green', 'pink', 'red']
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const isHex = (s: string) => s.startsWith('#')
+const toName = (color: string) => isHex(color) ? HEX_TO_NAME[color.toLowerCase()] ?? 'green' : color
 
 interface Props { walletId: string | null; onSaved: (id: string) => void; onBack: () => void }
 
@@ -36,10 +39,12 @@ export function WalletStep({ walletId, onSaved, onBack }: Props) {
 
   const noTarget = watch('noTarget')
   const accent = watch('accentColor')
-  const validColors = new Set(Object.keys(ACCENT_HEX))
-  const colorList = (colors.data?.length ? colors.data : FALLBACK_COLORS)
+  const rawColors = colors.data?.length ? colors.data : FALLBACK_COLORS
+  const colorList = rawColors
     .filter(Boolean)
-    .filter((c) => validColors.has(c)) as string[]
+    .map((c) => c.toLowerCase())
+
+  const getLabel = (color: string) => isHex(color) ? color.toUpperCase() : cap(color)
 
   const onSubmit = handleSubmit(async (v) => {
     setServerError('')
@@ -74,7 +79,7 @@ export function WalletStep({ walletId, onSaved, onBack }: Props) {
           <div className="relative">
             <span aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 rounded-full" style={{ background: ACCENT_HEX[accent] ?? '#94a3b8' }} />
             <select id="w-accent" className={`${inputClass} pl-11`} {...register('accentColor')}>
-              {colorList.map((c) => <option key={c} value={c}>{cap(c)}</option>)}
+              {colorList.map((c) => <option key={c} value={toName(c)}>{getLabel(c)}</option>)}
             </select>
           </div>
         </div>

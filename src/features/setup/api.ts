@@ -29,9 +29,23 @@ export async function fetchCategories(): Promise<(Option & { slug: string })[]> 
 }
 export async function fetchAccentColors(): Promise<string[]> {
   const { data } = await api.get<Any>('/wallets/accent-colors')
-  return list(data).map((c) => {
-    if (typeof c === 'string') return c
-    // Try common property names for color values
+  const colors = list(data)
+  // Map hex values to color names if needed
+  const hexToName: Record<string, string> = {
+    '#22a447': 'green', '#1fb33a': 'green', '#34c759': 'green',
+    '#f5582a': 'orange', '#f97316': 'orange',
+    '#8b3df5': 'purple', '#8b5cf6': 'purple',
+    '#4ba3f2': 'blue', '#2fa3f7': 'blue', '#33a7f5': 'blue',
+    '#e5484d': 'red', '#ef4444': 'red', '#ff383c': 'red',
+    '#f5b82a': 'yellow', '#eab308': 'yellow', '#ff9538': 'yellow',
+    '#14b8a6': 'teal',
+    '#ec4899': 'pink',
+  }
+  return colors.map((c) => {
+    if (typeof c === 'string') {
+      const lower = c.toLowerCase()
+      return hexToName[lower] ?? lower
+    }
     return c.value ?? c.slug ?? c.id ?? c.name ?? c.color ?? c.hex ?? c.code ?? c.key ?? 'green'
   }).filter(Boolean) as string[]
 }
