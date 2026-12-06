@@ -198,10 +198,10 @@ src/
 6. Dashboard loads → **Create Wallet** → fill form → **Save**
 7. **Add beneficiary** → resolve bank account → **Save**
 8. View **Transactions** (empty until salary arrives)
-9. Admin: go to `/admin/login` → enter `<ADMIN_EMAIL>` / `<ADMIN_PASSWORD>` → **Manage Users** → view user detail tabs
+9. Admin: go to `/admin/login` → **Manage Users** → view user detail tabs
 
 ## Screenshots
-
+![Landing Page](docs/screenshots/Landing-page.png)
 ![Dashboard](docs/screenshots/dashboard.png)
 ![Transactions](docs/screenshots/transactions.png)
 ![Destinations](docs/screenshots/destinations.png)

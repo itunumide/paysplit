@@ -111,7 +111,7 @@ function HeroBanner({ firstName, needsOnboarding }: { firstName: string; needsOn
               <Plus size={16} aria-hidden="true" /> Create Wallet
             </button>
           </div>
-          <NotificationBell />
+        
           {exportError && (
             <p role="alert" className="text-xs text-red-300">
               {exportError}
