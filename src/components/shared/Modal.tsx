@@ -60,6 +60,8 @@ export function Modal(props: ModalProps) {
   // Old API implementation
   const { open, onClose, size = 'sm', placement = 'center', hideClose, className, children } = props as OldModalProps
   
+  const handleClose = () => onClose()
+
   const sizeClass =
     size === 'sm' ? 'max-w-[540px]' : size === 'lg' ? 'max-w-[800px]' : 'max-w-[467px]'
   const placementClass =
@@ -67,35 +69,39 @@ export function Modal(props: ModalProps) {
       ? 'fixed inset-y-0 right-0 m-0 h-dvh max-h-dvh rounded-none open:slide-in-from-right-2'
       : 'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] rounded-3xl open:zoom-in-95'
 
+  if (!open) return null
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={MODAL_TITLE_ID}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
-      className={cn(
-        'overflow-y-auto border-0 bg-background p-0 text-foreground shadow-2xl',
-        'backdrop:bg-black/20 backdrop:backdrop-blur-xs',
-        'open:animate-in open:fade-in-0 open:duration-200 motion-reduce:animate-none',
-        placementClass,
-        sizeClass,
-        className
-      )}
-    >
-      {open && children}
-      {open && !hideClose && (
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-5 top-5 grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+    <Dialog.Root open={true} onOpenChange={() => {}}>
+      <Dialog.Portal>
+        <div className="fixed inset-0 z-40 bg-slate-900/50" onClick={handleClose} />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={MODAL_TITLE_ID}
+          onClick={(e) => e.stopPropagation()}
+          className={cn(
+            'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 overflow-y-auto border-0 bg-white p-0 text-slate-900 shadow-2xl',
+            'open:animate-in open:fade-in-0 open:duration-200 motion-reduce:animate-none',
+            placementClass,
+            sizeClass,
+            className
+          )}
         >
-          <X size={20} aria-hidden="true" />
-        </button>
-      )}
-    </div>
+          {children}
+          {!hideClose && (
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close"
+              className="absolute right-5 top-5 grid size-9 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
 

@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom"
 import { ProtectedRoute } from "./ProtectedRoute"
+import { AppLayout } from "@/features/shell/AppLayout"
 import LandingPage from "@/pages/app/LandingPage"
 import DashboardPage from "@/pages/app/DashboardPage"
 import TransactionsPage from "@/pages/app/transactions/TransactionsPage"
@@ -31,8 +32,11 @@ export const router = createBrowserRouter([
     path: "/app",
     element: <ProtectedRoute />,
     children: [
-      { path: "", element: <DashboardPage /> },
-      { path: "destinations", element: <DestinationsPage /> },
+      {
+        element: <AppLayout />,
+        children: [
+          { path: "", element: <DashboardPage /> },
+          { path: "destinations", element: <DestinationsPage /> },
       { path: "destinations/wallets/:id", element: <WalletDetailPage /> },
       { path: "destinations/beneficiaries/:id", element: <BeneficiaryDetailPage /> },
       { path: "splits", element: <SplitRulesPage /> },
@@ -42,6 +46,8 @@ export const router = createBrowserRouter([
       { path: "setup", element: <SetupPage /> },
       { path: "profile", element: <ProfileSettingsPage /> },
       { path: "notifications", element: <NotificationsPage /> },
+        ],
+      },
     ],
   },
   { path: "/admin/login", element: <AdminLoginPage /> },
