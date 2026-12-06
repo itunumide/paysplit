@@ -82,9 +82,9 @@ export function RuleFormDialog({ open, onOpenChange, rule }: Props) {
       open={open}
       onOpenChange={onOpenChange}
       title={editing ? 'Edit Split Rule' : 'Create Split Rule'}
-      description="Configure automatic distribution of incoming funds according to your rules."
+      description="Configure automatic distribution of incoming funds according."
     >
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <form onSubmit={onSubmit} noValidate className="space-y-4 ">
         {serverError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700">{serverError}</p>}
 
         <div className="grid grid-cols-2 gap-3.5">

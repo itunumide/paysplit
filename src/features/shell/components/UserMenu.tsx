@@ -20,7 +20,7 @@ export function UserMenu() {
 
   const viewProfile = () => {
     setOpen(false)
-    navigate('/profile')
+    navigate('/app/profile')
   }
   const logOut = () => {
     setOpen(false)

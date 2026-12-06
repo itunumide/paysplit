@@ -26,7 +26,7 @@ export function SignOutDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     <Dialog.Root open={open} onOpenChange={(o) => !logout.isPending && onOpenChange(o)}>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-[2px] transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-        <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-88 -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white shadow-xl outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
+        <Dialog.Popup className="fixed right-4 top-16 z-50 w-[calc(100%-2rem)] max-w-88 rounded-2xl bg-white shadow-xl outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
           <div className="px-5 pb-4 pt-5">
             <Dialog.Title className="text-[15px] font-medium text-slate-900">Sign out of Paysplit?</Dialog.Title>
             <Dialog.Description className="mt-1.5 text-xs leading-relaxed text-slate-500">
