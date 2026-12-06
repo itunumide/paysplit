@@ -19,6 +19,7 @@ import NotFoundPage from "@/pages/NotFoundPage"
 import DestinationsPage from "@/pages/app/destinations/DestinationsPage"
 import WalletDetailPage from "@/pages/app/destinations/WalletDetailPage"
 import BeneficiaryDetailPage from "@/pages/app/destinations/BeneficiaryDetailPage"
+import NotificationsPage from "@/pages/app/NotificationsPage"
 
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage />, errorElement: <ErrorPage /> },
@@ -40,6 +41,7 @@ export const router = createBrowserRouter([
       { path: "kyc", element: <KycPage /> },
       { path: "setup", element: <SetupPage /> },
       { path: "profile", element: <ProfileSettingsPage /> },
+      { path: "notifications", element: <NotificationsPage /> },
     ],
   },
   { path: "/admin/login", element: <AdminLoginPage /> },

@@ -41,12 +41,12 @@ export function WalletsCard() {
             title="No wallet yet"
             description="You have no wallet to display yet. Create a wallet"
             action={
-              <button
-                type="button"
-                className="mt-3 rounded-lg bg-brand px-4 py-1.5 text-xs font-medium text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              <Link
+                to="/app/destinations?new=wallet"
+                className="mt-3 inline-flex rounded-lg bg-brand px-4 py-1.5 text-xs font-medium text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 Create Wallet
-              </button>
+              </Link>
             }
           />
         )}

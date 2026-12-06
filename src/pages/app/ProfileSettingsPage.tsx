@@ -9,6 +9,7 @@ import { SecurityCard } from '@/features/profile/components/SecurityCard'
 import { SupportCard } from '@/features/profile/components/SupportCard'
 import { WalletsList } from '@/features/profile/components/WalletsList'
 import { useProfile } from '@/features/profile/hooks'
+import { NotificationList } from '@/features/notifications/components'
 
 export default function ProfileSettingsPage() {
   const { data: profile, isLoading, isError, error, refetch } = useProfile()
@@ -40,6 +41,7 @@ export default function ProfileSettingsPage() {
             <IncomeForm profile={profile} />
             <NotificationsCard profile={profile} />
             <SecurityCard profile={profile} />
+            <NotificationList compact />
           </div>
         </div>
       )}
