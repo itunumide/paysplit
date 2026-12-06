@@ -47,7 +47,7 @@ export function Modal(props: ModalProps) {
       <Dialog.Root open={open} onOpenChange={onOpenChange}>
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 z-40 bg-slate-900/50 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
-          <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 max-h-[94vh] w-[calc(100%-2rem)] max-w-110 -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl bg-white p-7 shadow-xl outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
+           <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 max-h-[94vh] w-[calc(100%-2rem)] max-w-110 -translate-x-1/2 -translate-y-1/2 overflow-y-auto scrollbar-hide rounded-2xl bg-white p-7 shadow-xl outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
             <Dialog.Title className="text-center text-lg font-semibold text-slate-900">{title}</Dialog.Title>
             {description && <Dialog.Description className="mb-6 mt-1.5 text-center text-xs text-slate-500">{description}</Dialog.Description>}
             {children}

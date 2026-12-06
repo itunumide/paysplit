@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { ArrowDownLeft, ArrowUpRight, Upload } from "lucide-react";
 import type { TxKind, TxType } from "@/api/endpoints/transactions";
 import { useTransactions } from "@/api/hooks/transactions";
@@ -89,9 +89,10 @@ export default function TransactionsPage() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 pb-12 pt-8 sm:px-8 lg:px-11">
+      
       <PageHeader
         title="Transactions"
-        description="Your salary, splits and transfers will show up here."
+        breadcrumb={<><Link to="/app" className="text-[#2fa3f7] hover:underline">Dashboard</Link> <span className="text-slate-500">/</span> Transactions</>}
         actions={
           <div className="flex flex-col items-end gap-1">
             <button
@@ -118,8 +119,6 @@ export default function TransactionsPage() {
       >
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-2">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:flex-nowrap">
-           
-            <h1>Transaction & Splits History</h1>
             <TransactionFilterBar
               tabs={TABS}
               value={type}

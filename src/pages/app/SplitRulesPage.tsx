@@ -10,6 +10,7 @@ import { RulesTable } from '@/features/split-rules/components/RulesTable'
 import { SummaryCard } from '@/features/split-rules/components/SummaryCard'
 import { useRules, useUpdateRule } from '@/features/split-rules/hooks'
 import type { SplitRule, StatusFilter } from '@/features/split-rules/types'
+import { PageHeader } from '@/components/shared/PageHeader'
 
 const LIMIT = 10
 const TABS: { value: StatusFilter; label: string }[] = [
@@ -58,15 +59,15 @@ export default function SplitRulesPage() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-5 px-5 py-7">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-[22px] font-semibold text-slate-900">Split Rules</h1>
-          <p className="mt-1 text-xs text-slate-500"><Link to="/dashboard" className="text-[#2fa3f7]">Dashboard</Link> / Split Rules</p>
-        </div>
-        <button onClick={() => openForm(null)} className="flex items-center gap-2 rounded-lg bg-[#2fa3f7] px-5 py-3 text-sm font-medium text-white hover:bg-[#1d8de0]">
-          <Plus className="size-4" /> Add New Rule
-        </button>
-      </div>
+      <PageHeader
+        title="Split Rules"
+        breadcrumb={<><Link to="/app" className="text-[#2fa3f7] hover:underline">Dashboard</Link> <span className="text-slate-500">/</span> Split Rules</>}
+        actions={
+          <button onClick={() => openForm(null)} className="flex items-center gap-2 rounded-lg bg-[#2fa3f7] px-5 py-3 text-sm font-medium text-white hover:bg-[#1d8de0]">
+            <Plus className="size-4" /> Add New Rule
+          </button>
+        }
+      />
 
       <SummaryCard />
 

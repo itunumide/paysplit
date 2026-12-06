@@ -6,6 +6,7 @@ import { WalletFormModal } from "@/features/destinations/components/WalletFormMo
 import { BeneficiaryFormModal } from "@/features/destinations/components/BeneficiaryFormModal";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, useRef } from "react";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 type Tab = "wallets" | "beneficiaries";
 
@@ -44,37 +45,68 @@ export default function DestinationsPage() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-4 pb-12 pt-8 sm:px-8 lg:px-11">
-      <h1 className="font-arimo text-[28px] text-slate-900">Destinations</h1>
-      <nav aria-label="Breadcrumb" className="mt-1 text-xs text-slate-500">
-        <Link to="/app" className="text-brand hover:underline">Dashboard</Link>
-        <span aria-hidden="true"> / </span>
-        <span>Destinations</span>
-      </nav>
+      <PageHeader
+        title="Destinations"
+        breadcrumb={
+          <>
+            <Link to="/app" className="text-brand hover:underline">
+              Dashboard
+            </Link>{" "}
+            <span className="text-slate-500">/</span> Destinations
+          </>
+        }
+        
+      />
 
       <div className="mt-5 rounded-[28px] border border-slate-200 bg-white/70 p-3 sm:p-5">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div role="tablist" aria-label="Destination type" className="flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-            <button type="button" role="tab" aria-selected={tab === "wallets"} onClick={() => setTab("wallets")} className={tabClass(tab === "wallets")}>
+          <div
+            role="tablist"
+            aria-label="Destination type"
+            className="flex rounded-xl border border-slate-200 bg-slate-50 p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "wallets"}
+              onClick={() => setTab("wallets")}
+              className={tabClass(tab === "wallets")}
+            >
               Wallets
             </button>
-            <button type="button" role="tab" aria-selected={tab === "beneficiaries"} onClick={() => setTab("beneficiaries")} className={tabClass(tab === "beneficiaries")}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "beneficiaries"}
+              onClick={() => setTab("beneficiaries")}
+              className={tabClass(tab === "beneficiaries")}
+            >
               Beneficiary
             </button>
           </div>
           <button
             type="button"
-            onClick={() => setModal(tab === "wallets" ? "wallet" : "beneficiary")}
+            onClick={() =>
+              setModal(tab === "wallets" ? "wallet" : "beneficiary")
+            }
             className="flex h-12 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-medium text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <Plus size={16} aria-hidden="true" /> {tab === "wallets" ? "Create Wallet" : "Add beneficiary"}
+            <Plus size={16} aria-hidden="true" />{" "}
+            {tab === "wallets" ? "Create Wallet" : "Add beneficiary"}
           </button>
         </div>
 
-        {tab === "wallets" ? <WalletsTab onCreate={() => setModal("wallet")} /> : <BeneficiariesTab onAdd={() => setModal("beneficiary")} />}
+        {tab === "wallets" ? (
+          <WalletsTab onCreate={() => setModal("wallet")} />
+        ) : (
+          <BeneficiariesTab onAdd={() => setModal("beneficiary")} />
+        )}
       </div>
 
       {modal === "wallet" && <WalletFormModal onClose={() => setModal(null)} />}
-      {modal === "beneficiary" && <BeneficiaryFormModal onClose={() => setModal(null)} />}
+      {modal === "beneficiary" && (
+        <BeneficiaryFormModal onClose={() => setModal(null)} />
+      )}
     </main>
   );
 }
