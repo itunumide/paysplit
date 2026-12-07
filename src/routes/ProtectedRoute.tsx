@@ -3,6 +3,6 @@ import { useAuthStore } from "@/store/auth.store";
 
 export function ProtectedRoute() {
   const { token, role } = useAuthStore();
-  if (!token || role !== "user") return <Navigate to="/login" replace />;
+  if (!token || role !== "user") return <Navigate to="/" replace />;
   return <Outlet />;
 }

@@ -4,11 +4,13 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { clearToken } from '../api'
 import { useLogout } from '../hooks'
+import { useAuthStore } from '@/store/auth.store'
 
 export function SignOutDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const navigate = useNavigate()
   const qc = useQueryClient()
   const logout = useLogout()
+  const authLogout = useAuthStore((s) => s.logout)
 
   const confirm = async () => {
     try {
@@ -17,9 +19,10 @@ export function SignOutDialog({ open, onOpenChange }: { open: boolean; onOpenCha
       toast.error('Couldn\'t reach the server, but you\'ve been signed out here.')
     }
     clearToken()
+    authLogout()
     qc.clear()
     onOpenChange(false)
-    navigate('/login', { replace: true })
+    navigate('/', { replace: true })
   }
 
   return (

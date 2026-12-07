@@ -29,6 +29,7 @@ export function AuthModals({ initialView, onClose }: Props) {
       onClose={view === "welcome" ? () => navigate("/app") : onClose}
       size={view === "welcome" ? "lg" : "sm"}
       hideClose={view === "welcome"}
+      transparent={view !== "welcome"}
     >
       {view === "login" && (
         <LoginForm

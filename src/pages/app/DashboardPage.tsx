@@ -12,6 +12,7 @@ import { formatLongDate, greeting } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 import { useOnboarding } from "@/features/onboarding/hooks";
+import { SetupWizard } from "@/features/setup/components/SetupWizard";
 
 /* ---------- hero ---------- */
 
@@ -125,7 +126,7 @@ function HeroBanner({ firstName, needsOnboarding }: { firstName: string; needsOn
 
 /* ---------- onboarding prompt ---------- */
 
-function OnboardingBanner({ needsKyc }: { needsKyc: boolean }) {
+function OnboardingBanner({ needsKyc, onStartSetup }: { needsKyc: boolean; onStartSetup: () => void }) {
   const navigate = useNavigate();
   const isKyc = needsKyc;
   return (
@@ -145,7 +146,7 @@ function OnboardingBanner({ needsKyc }: { needsKyc: boolean }) {
       </div>
       <button
         type="button"
-        onClick={() => navigate(isKyc ? "/app/kyc" : "/app/setup")}
+        onClick={isKyc ? () => navigate("/app/kyc") : onStartSetup}
         className="h-12 shrink-0 rounded-xl bg-brand px-6 text-sm font-medium text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {isKyc ? 'Complete KYC →' : 'Start Setup →'}
@@ -163,6 +164,9 @@ export default function DashboardPage() {
   const storeName = useAuthStore((s) => s.user?.firstName);
   const firstName = profile.data?.firstName || storeName || "";
   const needsOnboarding = !onboarding.isLoading && !onboarding.isError && !onboarding.complete;
+  const [wizardOpen, setWizardOpen] = useState(false);
+
+  const handleStartSetup = () => setWizardOpen(true);
 
   return (
     <main>
@@ -176,7 +180,7 @@ export default function DashboardPage() {
             </button>
           </div>
         )}
-        {needsOnboarding && <OnboardingBanner needsKyc={onboarding.needsKyc} />}
+        {needsOnboarding && <OnboardingBanner needsKyc={onboarding.needsKyc} onStartSetup={handleStartSetup} />}
         <StatsRow />
 
         <div className="rounded-[28px] border border-slate-200 bg-white/70 p-3">
@@ -193,6 +197,7 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+      <SetupWizard open={wizardOpen} startStep={onboarding.startStep} onClose={() => setWizardOpen(false)} />
     </main>
   );
 }
