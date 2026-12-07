@@ -42,6 +42,7 @@ interface OldModalProps {
   size?: "xs" | "sm" | "lg";
   placement?: "center" | "drawer";
   hideClose?: boolean;
+  transparent?: boolean;
 
   className?: string;
   children: ReactNode;
@@ -60,7 +61,7 @@ export function Modal(props: ModalProps) {
     return (
       <Dialog.Root open={open} onOpenChange={onOpenChange}>
         <Dialog.Portal>
-          <Dialog.Backdrop className="fixed inset-0 z-40 bg-slate-900/50 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+          <Dialog.Backdrop className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
           <Dialog.Popup className="fixed left-1/2 top-1/2 z-50 max-h-[94vh] w-[calc(100%-2rem)] max-w-110 -translate-x-1/2 -translate-y-1/2 overflow-y-auto scrollbar-hide rounded-2xl bg-white p-7 shadow-xl outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
             <Dialog.Title className="text-center text-lg font-semibold text-slate-900">
               {title}
@@ -84,6 +85,7 @@ export function Modal(props: ModalProps) {
     size = "sm",
     placement = "center",
     hideClose,
+    transparent,
     className,
     children,
   } = props as OldModalProps;
@@ -107,7 +109,10 @@ export function Modal(props: ModalProps) {
     <Dialog.Root open={true} onOpenChange={() => {}}>
       <Dialog.Portal>
         <div
-          className=" fixed inset-0 z-40 bg-slate-900/50"
+          className={cn(
+            "fixed inset-0 z-40 backdrop-blur-xs",
+            transparent ? "bg-transparent" : "bg-slate-900/50",
+          )}
           onClick={handleClose}
         />
 
@@ -117,7 +122,7 @@ export function Modal(props: ModalProps) {
           aria-labelledby={MODAL_TITLE_ID}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            "fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 overflow-y-auto border-0 bg-white p-0 text-slate-900 shadow-2xl",
+            "fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 overflow-y-auto scrollbar-hide border-0 bg-white p-0 text-slate-900 shadow-2xl",
 
             "open:animate-in open:fade-in-0 open:duration-200 motion-reduce:animate-none",
             placementClass,

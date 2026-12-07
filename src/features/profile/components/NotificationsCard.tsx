@@ -18,7 +18,7 @@ const ITEMS: { key: NotifKey; title: string; sub: string }[] = [
 export function NotificationsCard({ profile }: { profile: Profile }) {
   const [channel, setChannel] = useState<Channel>('push')
   const toggle = useToggleNotification()
-  const prefs = profile.notifications[channel]
+  const prefs = profile.notifications?.[channel] ?? {}
 
   return (
     <Section title="Notifications">

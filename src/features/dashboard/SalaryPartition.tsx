@@ -29,7 +29,7 @@ export function SalaryPartition() {
         <h2 id="partition-title" className="text-[15px] text-slate-700">
           Salary Partition
         </h2>
-        <Link to="/app/split-rules" className="flex items-center gap-0.5 text-sm text-brand hover:underline">
+        <Link to="/app/splits" className="flex items-center gap-0.5 text-sm text-brand hover:underline">
           See rules <ChevronRight size={16} aria-hidden="true" />
         </Link>
       </div>

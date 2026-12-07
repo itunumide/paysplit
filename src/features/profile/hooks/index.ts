@@ -46,7 +46,7 @@ export function useToggleNotification() {
     onMutate: async (v) => {
       await qc.cancelQueries({ queryKey: PROFILE })
       const prev = qc.getQueryData<Profile>(PROFILE)
-      if (prev) qc.setQueryData<Profile>(PROFILE, { ...prev, notifications: { ...prev.notifications, [v.channel]: { ...prev.notifications[v.channel], [v.key]: v.value } } })
+      if (prev) qc.setQueryData<Profile>(PROFILE, { ...prev, notifications: { ...(prev.notifications ?? {}), [v.channel]: { ...(prev.notifications?.[v.channel] ?? {}), [v.key]: v.value } } })
       return { prev }
     },
     onError: (_e, _v, ctx) => { if (ctx?.prev) qc.setQueryData(PROFILE, ctx.prev) },

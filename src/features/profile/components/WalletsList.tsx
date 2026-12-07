@@ -37,7 +37,7 @@ export function WalletsList() {
           const Icon = iconFor(w.category)
           return (
             <li key={w.id}>
-              <Link to={`/wallets/${w.id}`} className={`flex items-center gap-3 rounded-xl bg-linear-to-r ${accent.row} to-white px-3 py-2.5 hover:shadow-sm`}>
+              <Link to={`/app/destinations/wallets/${w.id}`} className={`flex items-center gap-3 rounded-xl bg-linear-to-r ${accent.row} to-white px-3 py-2.5 hover:shadow-sm`}>
                 <span className={`grid size-9 place-items-center rounded-lg text-white ${accent.icon}`}><Icon className="size-4.5" /></span>
                 <span className="flex-1">
                   <span className="block text-[13px] font-medium text-slate-900">{w.name}</span>

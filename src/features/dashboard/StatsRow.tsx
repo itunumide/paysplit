@@ -45,7 +45,7 @@ export function StatsRow() {
         </p>
       </div>
 
-      <StatCard to="/app/split-rules" title="Split Allocation">
+      <StatCard to="/app/splits" title="Split Allocation">
         <StatValue loading={loading}>
           <p className="text-3xl font-semibold tracking-tight text-slate-900">{formatNaira(s?.splitAmount ?? 0)}</p>
           <p className="mt-2 flex items-center justify-between text-xs text-slate-500">
@@ -71,7 +71,7 @@ export function StatsRow() {
         </StatValue>
       </StatCard>
 
-      <StatCard to="/app/split-rules" title="Expected Next Split Run">
+      <StatCard to="/app/splits" title="Expected Next Split Run">
         <StatValue loading={loading}>
           <p className="text-3xl font-semibold tracking-tight text-slate-900">
             {s?.nextSplitDate ? formatDay(s.nextSplitDate) : "-"}
